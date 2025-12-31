@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - World Books</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>📚 World Books</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Popular Books</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="book-details-header">
+            <div class="book-cover-large">📖</div>
+            <div class="book-header-info">
+                <h1 id="book-title">Book Title</h1>
+                <p class="book-author-large" id="book-author">by Author Name</p>
+                <p class="book-meta" id="book-meta">Country, Year</p>
+            </div>
+        </section>
+
+        <section class="book-content">
+            <div class="book-description-section">
+                <h2>About This Book</h2>
+                <p id="book-description">Book description will appear here...</p>
+            </div>
+
+            <div class="book-reading-section">
+                <h2>Read This Book</h2>
+                <div class="reading-content">
+                    <div class="chapter-nav">
+                        <button class="chapter-btn" onclick="changeChapter(-1)">← Previous Chapter</button>
+                        <span class="chapter-info">Chapter <span id="chapter-num">1</span></span>
+                        <button class="chapter-btn" onclick="changeChapter(1)">Next Chapter →</button>
+                    </div>
+                    <div class="book-text" id="book-text">
+                        <p>This is where the book content will be displayed. Click on a featured book from the home page
+                            to read it.</p>
+                        <p>Each book will have its chapters and content available for reading here.</p>
+                        <p>Use the navigation buttons above to move between chapters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-info-section">
+                <h2>Book Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Publication Year:</strong>
+                        <span id="book-year">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Country:</strong>
+                        <span id="book-country">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Copies Sold:</strong>
+                        <span id="book-sales">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Languages:</strong>
+                        <span id="book-languages">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 World Books. Celebrating literature from around the globe.</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('id') || 'default';
+
+        const books = {
+            'don-quixote': {
+                title: 'Don Quixote',
+                author: 'Miguel de Cervantes',
+                country: 'Spain',
+                year: '1605',
+                sales: '500+ million',
+                languages: '100+',
+                description: 'Often cited as the first modern novel, this Spanish masterpiece tells the story of Alonso Quixano, a nobleman who becomes so obsessed with chivalric romances that he decides to become a knight-errant himself. With his loyal squire Sancho Panza, Don Quixote embarks on a series of adventures that blend reality and fantasy.',
+                chapters: [
+                    'In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing...',
+                    'Which treats of the first sally the ingenious Don Quixote made from home...',
+                    'Wherein is related the droll way in which Don Quixote had himself dubbed a knight...'
+                ]
+            },
+            'tale-of-two-cities': {
+                title: 'A Tale of Two Cities',
+                author: 'Charles Dickens',
+                country: 'England',
+                year: '1859',
+                sales: '200+ million',
+                languages: '50+',
+                description: 'With over 200 million copies sold, this historical novel remains one of the best-selling books of all time. Set in London and Paris before and during the French Revolution, it tells the story of the French Doctor Manette, his 18-year-long imprisonment in the Bastille in Paris, and his release to live in London with his daughter Lucie.',
+                chapters: [
+                    'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity...',
+                    'The Mail... It was the Dover road that lay, on a Friday night late in November, before the first of the persons with whom this history has business...',
+                    'The Night Shadows... A wonderful fact to reflect upon, that every human creature is constituted to be that profound secret and mystery to every other...'
+                ]
+            },
+            'lord-of-the-rings': {
+                title: 'The Lord of the Rings',
+                author: 'J.R.R. Tolkien',
+                country: 'England',
+                year: '1954-1955',
+                sales: '150+ million',
+                languages: '38+',
+                description: 'This epic fantasy trilogy has sold over 150 million copies and inspired countless adaptations. The story follows the hobbit Frodo Baggins as he and the Fellowship embark on a quest to destroy the One Ring, and thus ensure the destruction of its maker, the Dark Lord Sauron.',
+                chapters: [
+                    'When Mr. Bilbo Baggins of Bag End announced that he would shortly be celebrating his eleventy-first birthday with a party of special magnificence, there was much talk and excitement in Hobbiton...',
+                    'The Shadow of the Past... "I wish it need not have happened in my time," said Frodo. "So do I," said Gandalf, "and so do all who live to see such times..."',
+                    'Three is Company... "You ought to go quietly, and you ought to go soon," said Gandalf...'
+                ]
+            },
+            'harry-potter': {
+                title: 'Harry Potter Series',
+                author: 'J.K. Rowling',
+                country: 'England',
+                year: '1997-2007',
+                sales: '500+ million',
+                languages: '80+',
+                description: 'The seven-book series has sold over 500 million copies and been translated into 80+ languages. The story follows Harry Potter, a young wizard who discovers his magical heritage on his eleventh birthday, when he receives a letter of acceptance to Hogwarts School of Witchcraft and Wizardry.',
+                chapters: [
+                    'The Boy Who Lived... Mr. and Mrs. Dursley, of number four, Privet Drive, were proud to say that they were perfectly normal, thank you very much...',
+                    'The Vanishing Glass... Nearly ten years had passed since the Dursleys had woken up to find their nephew on the front step...',
+                    'The Letters from No One... The escape of the Brazilian boa constrictor earned Harry his longest-ever punishment...'
+                ]
+            },
+            'little-prince': {
+                title: 'The Little Prince',
+                author: 'Antoine de Saint-Exupéry',
+                country: 'France',
+                year: '1943',
+                sales: '200+ million',
+                languages: '300+',
+                description: 'A beloved novella translated into 300+ languages, with over 200 million copies sold. The story follows a young prince who visits various planets in space, including Earth, and addresses themes of loneliness, friendship, love, and loss.',
+                chapters: [
+                    'Once when I was six years old I saw a magnificent picture in a book, called True Stories from Nature, about the primeval forest. It was a picture of a boa constrictor in the act of swallowing an animal...',
+                    'So I lived my life alone, without anyone that I could really talk to, until I had an accident with my plane in the Desert of Sahara, six years ago...',
+                    'It took me a long time to learn where he came from. The little prince, who asked me so many questions, never seemed to hear the ones I asked him...'
+                ]
+            },
+            'alchemist': {
+                title: 'The Alchemist',
+                author: 'Paulo Coelho',
+                country: 'Brazil',
+                year: '1988',
+                sales: '150+ million',
+                languages: '80+',
+                description: 'A philosophical novel that has sold over 150 million copies in 80+ languages. The story follows Santiago, a young Andalusian shepherd who travels from his homeland in Spain to the Egyptian desert in search of a treasure buried near the Pyramids.',
+                chapters: [
+                    'The boy\'s name was Santiago. Dusk was falling as the boy arrived with his herd at an abandoned church. The roof had fallen in long ago, and an enormous sycamore had grown on the spot where the sacristy had once stood...',
+                    'The boy had been working for the merchant for almost a month, and he could see that it wasn\'t exactly the kind of job that would make him happy...',
+                    'It was the merchant\'s daughter. Normally, he would only have seen her at a distance, and only when she was with her father...'
+                ]
+            }
+        };
+
+        let currentChapter = 1;
+
+        function loadBook() {
+            const book = books[bookId];
+            if (book) {
+                document.getElementById('book-title').textContent = book.title;
+                document.getElementById('book-author').textContent = `by ${book.author}`;
+                document.getElementById('book-meta').textContent = `${book.country}, ${book.year}`;
+                document.getElementById('book-description').textContent = book.description;
+                document.getElementById('book-year').textContent = book.year;
+                document.getElementById('book-country').textContent = book.country;
+                document.getElementById('book-sales').textContent = book.sales;
+                document.getElementById('book-languages').textContent = book.languages;
+                currentChapter = 1;
+                displayChapter();
+            } else {
+                document.getElementById('book-title').textContent = 'Book Not Found';
+                document.getElementById('book-text').innerHTML = '<p>Please select a book from the home page to read.</p>';
+            }
+        }
+
+        function displayChapter() {
+            const book = books[bookId];
+            if (book && book.chapters) {
+                const chapterText = book.chapters[currentChapter - 1] || 'Chapter content not available.';
+                document.getElementById('book-text').innerHTML = `<p>${chapterText}</p>`;
+                document.getElementById('chapter-num').textContent = currentChapter;
+
+                const prevBtn = document.querySelector('.chapter-btn:first-of-type');
+                const nextBtn = document.querySelector('.chapter-btn:last-of-type');
+                prevBtn.disabled = currentChapter === 1;
+                nextBtn.disabled = currentChapter >= book.chapters.length;
+            }
+        }
+
+        function changeChapter(direction) {
+            const book = books[bookId];
+            if (book && book.chapters) {
+                const newChapter = currentChapter + direction;
+                if (newChapter >= 1 && newChapter <= book.chapters.length) {
+                    currentChapter = newChapter;
+                    displayChapter();
+                }
+            }
+        }
+
+        loadBook();
+    </script>
+</body>
+
+</html>
